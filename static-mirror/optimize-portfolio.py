@@ -83,7 +83,7 @@ def strip_head_cruft(s):
         s = re.sub(pat, "", s, flags=re.S)
     # three duplicate Google-font tags -> one local stylesheet + async Syne
     s = re.sub(r"<link rel=\"preload\" as=\"style\" href=\"/_external/fonts\.googleapis\.com/css/da42c66c9f\.css\" />\s*", "", s)
-    s = re.sub(r"<link rel=\"stylesheet\" href=\"/_external/fonts\.googleapis\.com/css/da42c66c9f\.css\" media=\"print\"[^>]*>\s*", "", s)
+    s = re.sub(r"<link rel=\"stylesheet\" href=\"/_external/fonts\.googleapis\.com/css/da42c66c9f\.css\" media=\"print\" onload=\"[^\"]*\">\s*", "", s)
     s = s.replace(
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" />',
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -184,7 +184,7 @@ def do_case(p: Path):
     s = insert_head(s, seo_block(url, title, desc, cover, ld))
     if "fawas-h1" not in s:
         s = s.replace('<article class="fawas-case">', f'<article class="fawas-case">\n<h1 class="fawas-h1">{html.escape(name)}</h1>', 1)
-        s = insert_head(s, '<style id="fawas-h1">.fawas-case .fawas-h1{font-family:"Syne",system-ui,sans-serif;font-weight:800;'
+        s = insert_head(s, '<style id="fawas-h1">.fawas-case .fawas-h1{font-family:"Mona Sans",system-ui,sans-serif;font-weight:700;'
                            'font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 14px;color:#fff}'
                            '.fawas-case{padding-top:110px}</style>')
     p.write_text(s)
