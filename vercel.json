@@ -8,21 +8,69 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "fawasme-git-main-fawasdigitals-projects.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "fawasme-git-main-fawasdigitals-projects.vercel.app"
+        }
+      ],
       "destination": "https://fawas.me/:path*",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "fawasme.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "fawasme.vercel.app"
+        }
+      ],
       "destination": "https://fawas.me/:path*",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "fawasme-fawasdigitals-projects.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "fawasme-fawasdigitals-projects.vercel.app"
+        }
+      ],
       "destination": "https://fawas.me/:path*",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/wp-content/uploads/work/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(wp-content|wp-includes|_external)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }
